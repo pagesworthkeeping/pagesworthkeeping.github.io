@@ -37,9 +37,10 @@ a{color:inherit}
 
 /* Header */
 header{padding:26px 0 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;width:max-content}
-.brand img{width:52px;height:52px;flex:none;display:block}
-.brand span{font:600 21px/1 "Fraunces",Georgia,serif;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none;width:max-content}
+.brand img{width:104px;height:104px;flex:none;display:block}
+@media (max-width:520px){header .brand img{width:72px;height:72px}header .brand span{font-size:21px}}
+.brand span{font:600 28px/1 "Fraunces",Georgia,serif;letter-spacing:-.01em}
 
 /* Hero */
 .hero{position:relative;margin:26px 0 22px;border-radius:30px;overflow:hidden;min-height:clamp(440px,48vw,600px);display:flex;align-items:center;background:#C9A67C url("hero.jpg") right center/cover no-repeat;box-shadow:0 30px 60px -36px rgba(58,42,31,.6)}
@@ -116,7 +117,7 @@ footer{padding:40px 0 46px;color:var(--ink-soft);font-size:14px;display:flex;fle
 
 <header>
   <a class="brand" href="./" aria-label="Pages Worth Keeping, home">
-    <img src="pwk_logo_180.png" alt="" width="52" height="52">
+    <img src="pwk_logo_512.png" alt="" width="104" height="104">
     <span>Pages Worth Keeping</span>
   </a>
 </header>
