@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pages Worth Keeping</title>
+<meta name="description" content="Printable planners, puzzle books and paper goods from a small independent studio. Pick a shelf and visit its shop.">
+<meta property="og:title" content="Pages Worth Keeping">
+<meta property="og:description" content="Printable planners, puzzle books and paper goods from a small independent studio.">
+<meta name="theme-color" content="#F7EEDF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7EEDF'/%3E%3Cpath d='M18 12h22l8 8v32H18z' fill='%23fff' stroke='%232B2622' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M40 12v8h8' fill='none' stroke='%232B2622' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M26 12v22l5-4 5 4V12' fill='%23B9602E'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Fraunces";src:url("fraunces-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("fraunces-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url("inter-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("inter-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url("inter-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --paper:#F7EEDF;
+  --paper-2:#EFE1CA;
+  --ink:#3A2A1F;
+  --ink-soft:#6E5848;
+  --accent:#B9602E;
+  --line:rgba(58,42,31,.16);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* Header */
+header{padding:26px 0 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;width:max-content}
+.brand svg{width:42px;height:42px;flex:none}
+.brand span{font:600 21px/1 "Fraunces",Georgia,serif;letter-spacing:-.01em}
+
+/* Hero */
+.hero{position:relative;margin:26px 0 22px;border-radius:30px;overflow:hidden;min-height:clamp(440px,48vw,600px);display:flex;align-items:center;background:#C9A67C url("hero.jpg") right center/cover no-repeat;box-shadow:0 30px 60px -36px rgba(58,42,31,.6)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,238,223,.96) 0%,rgba(247,238,223,.88) 30%,rgba(247,238,223,.35) 50%,rgba(247,238,223,0) 62%)}
+.hero .txt{position:relative;padding:clamp(28px,5vw,64px);max-width:min(560px,52%)}
+.eyebrow{font-size:15px;font-weight:500;color:var(--accent)}
+h1{font:600 clamp(40px,5.6vw,64px)/1.04 "Fraunces",Georgia,serif;letter-spacing:-.025em;margin:12px 0 18px;text-wrap:balance}
+.lead{font-size:clamp(17px,1.9vw,19px);color:var(--ink-soft);margin:0}
+@media (max-width:760px){.hero{display:block;min-height:0;background:var(--paper-2)}.hero::before{display:none}.hero .pic{display:block;aspect-ratio:16/10;background:url("hero.jpg") 72% center/cover no-repeat}.hero .txt{max-width:none;padding:24px 22px 28px}}
+.pic{display:none}
+
+/* Shelves */
+.shelf-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:26px 0 18px;border-top:1px solid var(--line);padding-top:26px}
+.shelf-title h2{font:600 26px/1.2 "Fraunces",Georgia,serif;margin:0;letter-spacing:-.01em}
+.shelf-title p{margin:0;color:var(--ink-soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.shelf-title{flex-direction:column;gap:4px}}
+
+.card{
+  --c-bg:#fff;--c-ink:var(--ink);--c-accent:var(--ink);--c-soft:var(--ink-soft);--c-media:#eee;
+  display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;
+  background:var(--c-bg);color:var(--c-ink);text-decoration:none;
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 30px -18px rgba(43,38,34,.45);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 22px 40px -20px rgba(43,38,34,.55)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.media{aspect-ratio:4/3;background:var(--c-media);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.media img{display:block;max-width:100%;height:100%;object-fit:cover}
+.media.portrait img{height:86%;width:auto;object-fit:contain;border-radius:6px;box-shadow:0 14px 26px -10px rgba(0,0,0,.55)}
+.where{position:absolute;bottom:14px;left:14px;background:rgba(255,255,255,.92);color:#2B2622;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;letter-spacing:.02em}
+.body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kind{font-size:14px;font-weight:600;color:var(--c-accent)}
+.card h3{font:600 25px/1.15 "Fraunces",Georgia,serif;margin:0;letter-spacing:-.01em}
+.card p{margin:0;color:var(--c-soft);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chips span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid currentColor;color:var(--c-soft);opacity:.9}
+.go{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15.5px;color:var(--c-accent)}
+.go svg{width:18px;height:18px;transition:transform .25s ease}
+.card:hover .go svg{transform:translateX(4px)}
+
+/* Each shelf wears its own brand */
+.steady{--c-bg:#F7FBFA;--c-ink:#1F2A33;--c-accent:#2F6E73;--c-soft:#4A5A63;--c-media:#E3EFEE}
+.tidy{--c-bg:#22304A;--c-ink:#F4EEDC;--c-accent:#F2B33D;--c-soft:#CDD3DE;--c-media:#1A253A}
+.claras{--c-bg:#FFFBF3;--c-ink:#1E3F6E;--c-accent:#2F6DB5;--c-soft:#4F5D70;--c-media:#F6EBD6}
+.claras .go{color:#2F6DB5}
+.lang{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;color:#fff;background:#E8892F;padding:2px 8px;border-radius:999px;vertical-align:middle;letter-spacing:.04em}
+
+.soon{grid-column:1/-1;border:2px dashed var(--line);border-radius:var(--radius);padding:24px 28px;display:grid;grid-template-columns:auto 1fr;column-gap:28px;row-gap:6px;align-items:center;color:var(--ink-soft)}
+.soon .kind{grid-row:1/3}
+@media (max-width:640px){.soon{grid-template-columns:1fr}.soon .kind{grid-row:auto}}
+.soon h3{font:600 22px/1.2 "Fraunces",Georgia,serif;color:var(--ink);margin:0}
+.soon p{margin:0;font-size:15.5px}
+
+/* About + footer */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;margin:64px 0 0;padding:34px;border-radius:var(--radius);background:var(--paper-2)}
+.about h2{font:600 28px/1.2 "Fraunces",Georgia,serif;margin:0 0 10px}
+.about p{margin:0;color:var(--ink-soft)}
+.about ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.about li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.about li b{display:block;font-weight:600}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:8px}
+@media (max-width:760px){.about{grid-template-columns:1fr;padding:26px}}
+.follow{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px}
+.follow:hover{background:#24190F}
+.dot{background:var(--accent)}
+footer{padding:40px 0 46px;color:var(--ink-soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="brand" href="./" aria-label="Pages Worth Keeping, home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#FFF8EC"/><path d="M18 12h22l8 8v32H18z" fill="#FFFDF8" stroke="#3A2A1F" stroke-width="3" stroke-linejoin="round"/><path d="M40 12v8h8" fill="none" stroke="#3A2A1F" stroke-width="3" stroke-linejoin="round"/><path d="M25 39h16M25 45h11" stroke="#3A2A1F" stroke-width="3" stroke-linecap="round"/><path d="M25 12v20l5-4 5 4V12" fill="#B9602E"/></svg>
+    <span>Pages Worth Keeping</span>
+  </a>
+</header>
+
+<section class="hero">
+  <div class="pic" role="img" aria-label="A warm living room with a wooden table, books, plants and people reading and doing a puzzle"></div>
+  <div class="txt">
+    <span class="eyebrow">A small independent studio</span>
+    <h1>Pages you'll want to keep.</h1>
+    <p class="lead">Printable planners, puzzle books and paper goods, each made with care. Pick a shelf below: every one opens in its own shop.</p>
+  </div>
+</section>
+
+<div class="shelf-title">
+  <h2>Our shelves</h2>
+  <p>Each shelf has its own shop and its own look.</p>
+</div>
+
+<main class="grid">
+
+  <a class="card steady" href="https://www.etsy.com/shop/SteadyDaysPlanStudio" target="_blank" rel="noopener">
+    <div class="media">
+      <img src="steady-days.jpg" alt="Printable planner pages on a wooden desk next to a tablet and a pencil" loading="lazy">
+      <span class="where">On Etsy</span>
+    </div>
+    <div class="body">
+      <span class="kind">Printable planners</span>
+      <h3>Steady Days</h3>
+      <p>Calm, undated planner pages for your days, weeks, meals, home routines and budget. Print what you need, when you need it.</p>
+      <div class="chips"><span>Instant download</span><span>A4 &amp; US Letter</span><span>Undated</span></div>
+      <span class="go">Visit the shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+
+  <a class="card tidy" href="https://www.amazon.com/dp/B0HV43FDFY" target="_blank" rel="noopener">
+    <div class="media portrait">
+      <img src="cat-nonograms.jpg" alt="Cover of the book Cat Nonograms: 100 Picture Logic Puzzles by Tidy Grid Puzzles" loading="lazy">
+      <span class="where">On Amazon</span>
+    </div>
+    <div class="body">
+      <span class="kind">Puzzle books</span>
+      <h3>Tidy Grid Puzzles</h3>
+      <p>Cat Nonograms: 100 picture logic puzzles. Fill the grid with the number clues and a cat appears.</p>
+      <div class="chips"><span>Paperback</span><span>Easy to hard</span><span>Solutions included</span></div>
+      <span class="go">See the book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+
+  <a class="card claras" href="https://payhip.com/PlantillasClarasES" target="_blank" rel="noopener" hreflang="es">
+    <div class="media portrait">
+      <img src="plantillas-claras.jpg" alt="Plantilla de presupuesto en español con datos del profesional, partidas y total" loading="lazy">
+      <span class="where">On Payhip</span>
+    </div>
+    <div class="body">
+      <span class="kind">Spreadsheet templates <span class="lang">ES</span></span>
+      <h3>Plantillas Claras</h3>
+      <p lang="es">Plantillas de presupuesto claras para oficios: tus datos, las partidas y el total, en una sola hoja fácil de rellenar.</p>
+      <div class="chips"><span>En español</span><span>Descarga inmediata</span></div>
+      <span class="go" lang="es">Ver la tienda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+
+  <div class="soon">
+    <span class="kind" style="color:var(--accent);text-transform:none;letter-spacing:0;font-size:15px">Coming soon</span>
+    <h3>More shelves on the way</h3>
+    <p>Party games, new puzzle books and more paper goods are being made. Follow us on Pinterest to see them first.</p>
+  </div>
+
+</main>
+
+<section class="about">
+  <div>
+    <h2>Made to be used, then kept</h2>
+    <p>We make simple, useful pages: things you print, fill in, solve and come back to. No clutter, no fuss, just pages worth keeping.</p>
+    <a class="follow" href="https://www.pinterest.com/alfredlabs/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-2-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2 .9 2.6.1.1.1.2.1.3l-.3 1.4c-.1.2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 3.9 0 7 2.8 7 6.6 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.3-.6-2.6-1.3l-.7 2.7c-.3 1-1 2.2-1.4 3A10 10 0 1 0 12 2z"/></svg>
+      Follow us on Pinterest
+    </a>
+  </div>
+  <ul>
+    <li><span class="dot"></span><span><b>Digital downloads</b>Printable files are delivered by the shop right after purchase. Nothing is shipped.</span></li>
+    <li><span class="dot"></span><span><b>Printed books</b>Our paperbacks are printed and sent by Amazon.</span></li>
+    <li><span class="dot"></span><span><b>Questions?</b>Message us through the shop where you bought.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <span>© 2026 Pages Worth Keeping</span>
+  <span>This page uses no cookies and no tracking.</span>
+</footer>
+
+</div>
+</body>
+</html>
