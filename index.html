@@ -85,8 +85,8 @@ h1{font:600 clamp(40px,5.6vw,64px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
 
 /* Each shelf wears its own brand */
 .steady{--c-bg:#F7FBFA;--c-ink:#1F2A33;--c-accent:#2F6E73;--c-soft:#4A5A63;--c-media:#E3EFEE}
-.tidy{--c-bg:#22304A;--c-ink:#F4EEDC;--c-accent:#F2B33D;--c-soft:#CDD3DE;--c-media:#1A253A}
-.claras{--c-bg:#FFFBF3;--c-ink:#1E3F6E;--c-accent:#2F6DB5;--c-soft:#4F5D70;--c-media:#F6EBD6}
+.tidy{--c-bg:#22304A;--c-ink:#F4EEDC;--c-accent:#F2B33D;--c-soft:#CDD3DE;--c-media:#F3E7D0}
+.claras{--c-bg:#FFFBF3;--c-ink:#1E3F6E;--c-accent:#2F6DB5;--c-soft:#4F5D70;--c-media:#5E9BD3}
 .claras .go{color:#2F6DB5}
 .mystery{--c-bg:#2E1A3F;--c-ink:#F4F1F7;--c-accent:#E5A85C;--c-soft:#CFC6DA;--c-media:#24143A;grid-column:span 2}
 .mystery:hover{transform:none}
@@ -106,7 +106,14 @@ h1{font:600 clamp(40px,5.6vw,64px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
 .soon h3{font:600 22px/1.2 "Fraunces",Georgia,serif;color:var(--ink);margin:0}
 .soon p{margin:0;font-size:15.5px}
 
-/* Phone: small product cards, two per row */
+.claras .media{background:linear-gradient(135deg,#7DB3E3,#3F7FC1)}
+.claras .media .pics img{position:absolute;height:auto;aspect-ratio:1100/960;object-fit:cover;border-radius:8px;box-shadow:0 10px 22px -8px rgba(12,35,66,.6)}
+.claras .where{z-index:4}
+.claras .pics img:nth-child(1){width:58%;left:32%;top:36%;z-index:3}
+.claras .pics img:nth-child(2){width:50%;left:3%;top:6%;transform:rotate(-5deg)}
+.claras .pics img:nth-child(3){width:50%;right:3%;top:6%;transform:rotate(5deg)}
+
+/* Phone: two small cards per row, then two wide ones */
 @media (max-width:640px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .card{border-radius:16px}
@@ -120,12 +127,20 @@ h1{font:600 clamp(40px,5.6vw,64px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
   .go{font-size:13.5px;gap:5px;padding-top:6px}
   .go svg{width:15px;height:15px}
   .where{font-size:10.5px;padding:3px 8px;left:8px;bottom:8px}
-  .mystery{grid-column:auto}
-  .game .media{aspect-ratio:2/3}
-  .game b{font-size:11.5px;line-height:1.3;padding:8px 6px 4px 8px;align-items:flex-start}
+  .claras,.mystery{grid-column:1/-1}
+  .claras .media{aspect-ratio:2}
+  .claras .pics img:nth-child(1){width:42%;left:29%;top:13%}
+  .claras .pics img:nth-child(2){width:37%;left:2.5%;top:9%}
+  .claras .pics img:nth-child(3){width:37%;right:2.5%;top:9%}
+  .claras .body,.mystery .body{padding:13px 16px 16px}
+  .claras h3,.mystery h3{font-size:21px}
+  .claras p,.mystery p{font-size:14px}
+  .claras .chips span,.mystery .chips span{font-size:11.5px;padding:3px 9px}
+  .game .media{aspect-ratio:1}
+  .game b{font-size:13px;line-height:1.3;padding:9px 10px 2px 16px;align-items:flex-start}
+  .game + .game b{padding-left:10px}
   .game b svg{display:none}
-  .game + .game .where{display:none}
-  .mystery .body{padding-top:6px}
+  .mystery .body{padding-top:10px}
   .soon{border-radius:16px;padding:16px 18px;gap:4px}
   .soon h3{font-size:18px}
   .soon p{font-size:13.5px}
@@ -208,8 +223,12 @@ footer{padding:40px 0 46px;color:var(--ink-soft);font-size:14px;display:flex;fle
   </a>
 
   <a class="card claras" href="https://payhip.com/PlantillasClarasES" target="_blank" rel="noopener" hreflang="es">
-    <div class="media portrait">
-      <img src="plantillas-claras.jpg" alt="Plantilla de presupuesto en español con datos del profesional, partidas y total" loading="lazy">
+    <div class="media">
+      <div class="pics">
+        <img src="claras-1.jpg" alt="Ejemplo de presupuesto con tres partidas, IVA y total" loading="lazy">
+        <img src="claras-2.jpg" alt="Más de 80 conceptos de fontanería, electricidad y pintura ya escritos" loading="lazy">
+        <img src="claras-3.jpg" alt="Hoja de seguimiento con los presupuestos aceptados y cobrados" loading="lazy">
+      </div>
       <span class="where">On Payhip</span>
     </div>
     <div class="body">
