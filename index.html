@@ -96,6 +96,12 @@ h1{font:600 clamp(40px,5.6vw,64px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
 .soon h3{font:600 22px/1.2 "Fraunces",Georgia,serif;color:var(--ink);margin:0}
 .soon p{margin:0;font-size:15.5px}
 
+/* Who we are */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:44px 0 0;padding:0 34px}
+.who h2{font:600 22px/1.2 "Fraunces",Georgia,serif;margin:0 0 8px}
+.who p{margin:0;color:var(--ink-soft);font-size:15.5px}
+@media (max-width:760px){.who{grid-template-columns:1fr;gap:26px;padding:0 26px}}
+
 /* About + footer */
 .about{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;margin:64px 0 0;padding:34px;border-radius:var(--radius);background:var(--paper-2)}
 .about h2{font:600 28px/1.2 "Fraunces",Georgia,serif;margin:0 0 10px}
@@ -202,6 +208,17 @@ footer{padding:40px 0 46px;color:var(--ink-soft);font-size:14px;display:flex;fle
     <li><span class="dot"></span><span><b>Printed books</b>Our paperbacks are printed and sent by Amazon.</span></li>
     <li><span class="dot"></span><span><b>Questions?</b>Message us through the shop where you bought.</span></li>
   </ul>
+</section>
+
+<section class="who">
+  <div>
+    <h2>About us</h2>
+    <p>Pages Worth Keeping is a small independent project made in Spain. We create planners, puzzle books and printable mystery games, with the help of AI tools.</p>
+  </div>
+  <div lang="es">
+    <h2>Quiénes somos</h2>
+    <p>Pages Worth Keeping es un pequeño proyecto independiente hecho en España. Creamos plantillas, libros de pasatiempos y juegos de misterio para imprimir, con ayuda de herramientas de IA.</p>
+  </div>
 </section>
 
 <footer>
