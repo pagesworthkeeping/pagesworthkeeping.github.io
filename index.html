@@ -128,19 +128,24 @@ h1{font:600 clamp(40px,5.6vw,64px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
   .go svg{width:15px;height:15px}
   .where{font-size:10.5px;padding:3px 8px;left:8px;bottom:8px}
   .claras,.mystery{grid-column:1/-1}
-  .claras .media{aspect-ratio:2}
-  .claras .pics img:nth-child(1){width:42%;left:29%;top:13%}
-  .claras .pics img:nth-child(2){width:37%;left:2.5%;top:9%}
-  .claras .pics img:nth-child(3){width:37%;right:2.5%;top:9%}
-  .claras .body,.mystery .body{padding:13px 16px 16px}
-  .claras h3,.mystery h3{font-size:21px}
-  .claras p,.mystery p{font-size:14px}
-  .claras .chips span,.mystery .chips span{font-size:11.5px;padding:3px 9px}
-  .game .media{aspect-ratio:1}
-  .game b{font-size:13px;line-height:1.3;padding:9px 10px 2px 16px;align-items:flex-start}
+  /* wide cards: low picture, title and link on one line */
+  .claras .media{aspect-ratio:2.75}
+  .claras .pics img:nth-child(1){width:34%;left:33%;top:7%}
+  .claras .pics img:nth-child(2){width:31%;left:4%;top:9%}
+  .claras .pics img:nth-child(3){width:31%;right:4%;top:9%}
+  .claras .body,.mystery .body{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:10px 14px 12px}
+  .claras .kind,.mystery .kind{order:1;flex:0 0 100%}
+  .claras h3,.mystery h3{order:2;font-size:18px}
+  .claras .go,.mystery .go{order:3;margin:0;padding:0;font-size:13px;align-self:center;white-space:nowrap}
+  .claras p,.mystery p{order:4;flex:0 0 100%;font-size:13px;line-height:1.4}
+  .claras .chips,.mystery .chips{order:5;flex:0 0 100%;margin-top:3px}
+  .mystery .chips span{padding:2px 6px}
+  .game .media{aspect-ratio:1.6}
+  .game .media img{object-position:50% 35%}
+  .game b{font-size:12.5px;line-height:1.25;padding:7px 8px 0 14px;align-items:flex-start}
   .game + .game b{padding-left:10px}
   .game b svg{display:none}
-  .mystery .body{padding-top:10px}
+  .mystery .body{padding-top:7px}
   .soon{border-radius:16px;padding:16px 18px;gap:4px}
   .soon h3{font-size:18px}
   .soon p{font-size:13.5px}
