@@ -31,7 +31,7 @@ var ART={
 };
 var SEASONS={
  plain:{art:[],lights:false},
- christmas:{hat:"hat",bow:"bow",big:["sock","mistle"],art:["ballRed","hat","ballGold","angel","mistle","holly","cane","ballBlue","star","bell","ginger","ballGreen","bow","sock","flake"],lights:["#FFC93C","#F0563F","#5FB36A","#58A6E0","#F58CB4"]}
+ christmas:{hat:"hat",bow:"bow",twig:["ballRed","star","bell","holly","ballGold","bow","ballBlue","cane","sock"],big:["sock","mistle"],art:["ballRed","hat","ballGold","angel","mistle","holly","cane","ballBlue","star","bell","ginger","ballGreen","bow","sock","flake"],lights:["#FFC93C","#F0563F","#5FB36A","#58A6E0","#F58CB4"]}
 };
 var LEAF='<path d="M0 0C-3-3-9-1-13-4c1-4-2-6-3-9 4 0 5-3 8-3-1-5 4-9 8-15 4 6 9 10 8 15 3 0 4 3 8 3-1 3-4 5-3 9C9-1 3-3 0 0z"/><path d="M0-1v-23M0-7l-9-5M0-7l9-5M0-14l-4-4M0-14l4-4" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.100" stroke-linecap="round"/>';
 var GREENS=["#4F7F46","#6B9A55","#3E6B3F","#86AE68","#5C8D52"];
@@ -62,7 +62,7 @@ function strand(L,pts,k,R,o){
   var step=(small?4.400:5.600)*(o.dense||1);
   for(var i=2;i<s.length-2;i+=step*(.6+R()*.9)){
     var j=i|0,p=(R()<.55?s:tw)[j],q=s[Math.min(j+2,s.length-1)],b=s[Math.max(j-2,0)],an=Math.atan2(q[1]-b[1],q[0]-b[0])*180/Math.PI,sd=R()<.5?1:-1;
-    leaf(p[0],p[1],an+90+sd*(48+R()*75),k*(.62+R()*.62));
+    leaf(p[0],p[1],an+90+sd*(48+R()*75),k*(.62+R()*.62)*(o.under&&sd<0?.55:1));
     if(!o.plain&&R()<(small?.05:.075)){
       var Z=(34+R()*46)*k,c=(an+sd*(50+R()*40))*Math.PI/180,ex=p[0]+Math.cos(c)*Z,ey=p[1]+Math.sin(c)*Z+12*k,ly=on(p[1]);
       if(R()<.5){ly.stem+='<path d="M'+f(p[0])+" "+f(p[1])+"Q"+f(p[0]+Math.cos(c)*Z*.6)+" "+f(p[1]+Math.sin(c)*Z*.3)+" "+f(ex)+" "+f(ey)+'" stroke="#6F8A48" stroke-width="'+f(1.900*k+.2)+'"/>';
@@ -160,11 +160,13 @@ function draw(){
   /* a twig that underlines each section title */
   [].forEach.call(document.querySelectorAll(".sec-head h2"),function(t,n){
     var r=document.createRange();r.selectNode(t.firstChild);
-    var tw=r.getBoundingClientRect().width,q=t.querySelector(".twig"),l={front:mk(),back:mk()},T=rng(31+n*17),tk=small?.36:.56,mid=small?7:9,p=[[-5,mid+2]],c=Math.max(3,Math.round(tw/(small?46:74)));
+    var tw=r.getBoundingClientRect().width,q=t.querySelector(".twig"),l={front:mk(),back:mk()},T=rng(31+n*17),tk=small?.36:.56,mid=small?16:25,p=[[-5,mid+2]],c=Math.max(3,Math.round(tw/(small?46:74)));
     for(var i=1;i<c;i++)p.push([tw*i/c,mid+(i%2?-1:1)*(small?1.600:2.600)*(.6+T()*.7)]);p.push([tw+(small?7:12),mid-(small?3:5)]);
-    strand(l,p,tk,T,{small:small,split:1e9,plain:true,dense:small?.85:.8});
+    strand(l,p,tk,T,{small:small,split:1e9,plain:true,under:true,flat:true,lights:cfg.lights,dense:small?.85:.8});
+    var tr=cfg.twig||[],m=tr.length?Math.max(2,Math.round(tw/(small?82:120))):0;
+    for(i=0;i<m;i++)hang(l,tr[(i+n*3)%tr.length],tw*(i+.5)/m+(T()-.5)*10,mid+1,small?.4:.6,-7+T()*14,1e9);
     if(!q){q=document.createElementNS(NS,"svg");q.setAttribute("class","twig");q.setAttribute("aria-hidden","true");t.appendChild(q)}
-    q.setAttribute("width",f(tw));q.innerHTML='<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+l.front.stem+"</g>"+l.front.leaves;
+    q.setAttribute("width",f(tw));q.innerHTML='<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+l.front.stem+"</g>"+l.front.leaves+l.front.bulbs+l.front.orn;
   });
   /* the hat on the logo */
   var hat=document.querySelector(".pwk-hat");

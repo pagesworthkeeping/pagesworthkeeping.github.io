@@ -51,7 +51,8 @@ body{position:relative}
 @keyframes pwk-glow{0%,100%{opacity:1}50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.pwk-b{animation:none}}
 @media print{.vines{display:none}}
-@media (max-width:345px){.wrap .sec-head h2{font-size:19px}.wrap .sec-head #s-books{font-size:28px}}
+@media (max-width:375px){.wrap .sec-head h2{font-size:6.8vw}.wrap .sec-head #s-games{font-size:7.3vw}.wrap .sec-head #s-books{font-size:9.6vw}}
+@media (max-width:345px){.wrap .sec-head h2{font-size:20px}.wrap .sec-head #s-books{font-size:28px}}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
 /* Header */
@@ -76,8 +77,8 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
 .sec{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;grid-template-rows:auto 1fr}
 .sec.wide{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
 .sec-head{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px}
-.sec-head h2{font:600 44px/1.1 "Fraunces",Georgia,serif;margin:0;letter-spacing:-.01em;position:relative;white-space:nowrap;padding-bottom:25px;isolation:isolate}
-.twig{position:absolute;z-index:-1;left:0;bottom:0;height:22px;overflow:visible;pointer-events:none}
+.sec-head h2{font:600 44px/1.1 "Fraunces",Georgia,serif;margin:0;letter-spacing:-.01em;position:relative;white-space:nowrap;padding-bottom:46px;isolation:isolate}
+.twig{position:absolute;z-index:-1;left:0;bottom:0;height:46px;overflow:visible;pointer-events:none}
 .sec-head h2 small{font:400 15px/1 "Inter",sans-serif;color:var(--ink-soft);letter-spacing:0}
 .sec-head a,.sec-head span{font-size:14px;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
 .sec-head span{color:var(--ink-soft);font-weight:400}
@@ -132,11 +133,13 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
   .shelves{padding:0 14px;gap:24px;margin-top:24px}
   .sec,.sec.wide{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:12px 14px}
   .sec-head{padding-top:14px}
-  .sec-head h2{font-size:clamp(20px,6.9vw,38px);padding-bottom:19px}
+  .shelves{gap:50px;margin-top:52px}
+  .sec-head h2{font-size:clamp(20px,7.3vw,38px);padding-bottom:29px}
+  #s-games{font-size:clamp(20px,7.7vw,38px)}
   #s-books{font-size:clamp(32px,9.6vw,38px)}
-  .twig{height:16px}
+  .twig{height:29px}
   .sec-head{align-items:baseline}
-  .sec-head h2 small{font-size:.4em}
+  .sec-head h2 small{font-size:max(10px,.36em)}
   .sec-head a,.sec-head span{font-size:12.5px}
   .card,.soon{border-radius:13px}
   .body{padding:9px 10px 10px;gap:3px}
@@ -149,7 +152,7 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
   .soon{padding:10px}
   .wrap footer{padding-left:30px;padding-right:30px}
   .wrap .who{padding:0 30px}
-  .sec-head{padding-left:7px;padding-right:7px}
+  .sec-head{padding-left:7px;padding-right:5px;gap:8px}
 }
 
 /* Who we are */
@@ -310,6 +313,6 @@ footer{padding:40px 34px 46px;color:var(--ink-soft);font-size:14px;display:flex;
 </footer>
 
 </div>
-<script src="vines.js?v=3" defer></script>
+<script src="vines.js?v=4" defer></script>
 </body>
 </html>
