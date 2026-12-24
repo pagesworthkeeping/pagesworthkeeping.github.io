@@ -53,8 +53,8 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
 .pic{display:none}
 
 /* Sections with small cards */
-.shelves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px;margin:34px 0 0}
-.sec{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;grid-template-rows:auto 1fr}
+.shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 72px;margin:34px 0 0}
+.sec{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;grid-template-rows:auto 1fr}
 .sec.wide{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
 .sec-head{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px}
 .sec-head h2{font:600 22px/1.2 "Fraunces",Georgia,serif;margin:0;letter-spacing:-.01em}
@@ -102,6 +102,10 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
   .shelves{grid-template-columns:minmax(0,1fr);gap:28px}
   .sec,.sec.wide{grid-column:auto}
   .sec{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* Computer: a line between Books and Printable planners */
+@media (min-width:901px){
+  .sec + .sec:not(.wide)::before{content:"";position:absolute;left:-37px;top:0;bottom:0;width:2px;border-radius:2px;background:rgba(58,42,31,.26)}
 }
 /* Phone: always two small cards per row, with air at the sides */
 @media (max-width:640px){
