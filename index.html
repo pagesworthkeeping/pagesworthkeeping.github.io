@@ -37,7 +37,16 @@ a{color:inherit}
 body{position:relative}
 .vines{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .vines svg{display:block}
-.wrap{position:relative;z-index:1}
+.vines-front{bottom:auto;z-index:2}
+.brand{position:relative}
+.pwk-hat{position:absolute;left:52px;top:-23px;width:66px;transform:rotate(24deg);pointer-events:none}
+@media (max-width:520px){.pwk-hat{left:36px;top:-16px;width:46px}}
+.wrap .hero{margin-top:50px}
+@media (min-width:900px){.wrap .hero{min-height:430px}.wrap .hero .txt{padding-top:92px}}
+@media (max-width:899px){.wrap .hero{margin-top:36px}}
+.wrap{position:relative}
+.wrap>*{position:relative;z-index:1}
+.wrap>header{z-index:3}
 .pwk-b{animation:pwk-glow 3.6s ease-in-out infinite}
 @keyframes pwk-glow{0%,100%{opacity:1}50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.pwk-b{animation:none}}
@@ -296,6 +305,6 @@ footer{padding:40px 34px 46px;color:var(--ink-soft);font-size:14px;display:flex;
 </footer>
 
 </div>
-<script src="vines.js" defer></script>
+<script src="vines.js?v=2" defer></script>
 </body>
 </html>
