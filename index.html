@@ -33,6 +33,15 @@ body{
   font:400 17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 a{color:inherit}
+/* Ivy on both sides (vines.js): always behind the page */
+body{position:relative}
+.vines{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.vines svg{display:block}
+.wrap{position:relative;z-index:1}
+.pwk-b{animation:pwk-glow 3.6s ease-in-out infinite}
+@keyframes pwk-glow{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.pwk-b{animation:none}}
+@media print{.vines{display:none}}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
 /* Header */
@@ -93,7 +102,7 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
 .mystery{--c-bg:#2E1A3F;--c-ink:#F4F1F7;--c-accent:#E5A85C;--c-soft:#CFC6DA;--c-media:#24143A}
 .lang{display:inline-block;margin-left:4px;font-size:10px;font-weight:600;color:#fff;background:#B9602E;padding:1px 7px;border-radius:999px;vertical-align:middle;letter-spacing:.04em}
 
-.soon{border:2px dashed var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px;color:var(--ink-soft)}
+.soon{background:var(--paper);border:2px dashed var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px;color:var(--ink-soft)}
 .soon b{color:var(--accent);font-size:12.5px;font-weight:600}
 .soon h3{font:600 18px/1.2 "Fraunces",Georgia,serif;color:var(--ink);margin:0}
 .soon p{margin:0;font-size:13.5px;line-height:1.45}
@@ -124,6 +133,9 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
   .go svg{width:13px;height:13px}
   .lang{font-size:9px;padding:0 5px}
   .soon{padding:10px}
+  .wrap footer{padding-left:30px;padding-right:30px}
+  .wrap .who{padding:0 30px}
+  .sec-head{padding-left:7px;padding-right:7px}
 }
 
 /* Who we are */
@@ -144,7 +156,7 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
 .follow{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px}
 .follow:hover{background:#24190F}
 .dot{background:var(--accent)}
-footer{padding:40px 0 46px;color:var(--ink-soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+footer{padding:40px 34px 46px;color:var(--ink-soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -284,5 +296,6 @@ footer{padding:40px 0 46px;color:var(--ink-soft);font-size:14px;display:flex;fle
 </footer>
 
 </div>
+<script src="vines.js" defer></script>
 </body>
 </html>
