@@ -85,8 +85,8 @@ function hang(L,name,x,y,z,a,split){
 }
 /* the ivy that climbs down one side */
 function side(L,sd,g,cfg,seed,from){
-  var R=rng(seed),small=g.small,k=g.k,X=function(d){return sd<0?g.left-d:g.right+d};
-  var hi=small?g.margin-5:Math.min(g.margin-30*k,215),lo=small?5:Math.min(58,g.margin*.34),pts=[from],y=from[1]+(small?40:70*k);
+  var R=rng(seed),small=g.small,k=g.k,X=function(d){return small?(sd<0?g.left-d:g.right+d):(sd<0?d:g.w-d)};
+  var hi=small?g.margin-5:g.margin-Math.max(26*k,g.margin*.5-10),hi=small?hi:Math.min(hi,150),lo=small?5:Math.min(26,g.margin*.2),pts=[from],y=from[1]+(small?40:70*k);
   pts.push([X(lo+(hi-lo)*(sd<0?.75:.5)),y]);var dir=sd<0?-1:1;
   while(y<g.bottom){
     y+=(small?62:112)*(.75+R()*.75)*(small?1:Math.max(.7,k*.9));
@@ -122,13 +122,13 @@ function draw(){
   var g={w:W,left:left,right:W-left,margin:left,small:small,bottom:H-6,split:top+h.height-4,k:small?.36:Math.min(1.300,Math.max(.62,left/165))},k=g.k,R=rng(1225);
   var mk=function(){return{stem:"",leaves:"",bulbs:"",orn:""}},L={front:mk(),back:mk()};
   /* corners, just above the main picture */
-  var cy=top-(small?8:20),off=small?left-12:Math.min(left*.5,96),A=[left-off,cy],B=[W-left+off,cy];
+  var cy=top-(small?8:20),off=small?left-12:left-Math.min(left*.42,135),A=[left-off,cy],B=[W-left+off,cy];
   var o={small:small,split:g.split,lights:cfg.lights,flat:true};
   if(!small){ /* ivy that leaves the window on both sides */
     strand(L,[[A[0]+20,A[1]+8],[A[0]-36*k,A[1]-34*k],[A[0]*.4,A[1]-52*k],[-40,A[1]-112*k]],k,R,o);
     strand(L,[[B[0]-20,B[1]+8],[B[0]+34*k,B[1]-22*k],[W-(W-B[0])*.4,B[1]-64*k],[W+40,B[1]-88*k]],k,R,o);
     /* and a garland at the top, next to the title */
-    var t0=name.getBoundingClientRect().right+70,t1=W-left+off*.3;
+    var t0=name.getBoundingClientRect().right+70,t1=W-left+Math.min(off,96)*.3;
     if(t1-t0>260){
       var m=t1-t0>560?3:2,ks=k*.72,q=strand(L,swags([t0,-14],[t1,-14],m,44,R),ks,R,o);
       if(cfg.big)for(var e=0;e<m;e++){var mx=t0+(t1-t0)*(e+.5)/m;hang(L,cfg.big[e%2],mx,26,1.500*Math.max(.8,k*.85),e%2?3:-6,g.split);}
