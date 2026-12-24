@@ -1,0 +1,14 @@
+{
+  "name": "Pages Worth Keeping",
+  "short_name": "Pages Worth Keeping",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#F7EEDF",
+  "theme_color": "#B98A58",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
