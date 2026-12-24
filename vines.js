@@ -137,7 +137,7 @@ function draw(){
   side(L,-1,g,cfg,2412,A);side(L,1,g,cfg,77,B);
   /* garland under the logo and the title */
   var ns=small?2:4;
-  strand(L,swags(A,B,ns,small?13:34,R),small?.4:k*.86,R,{small:small,split:g.split,lights:cfg.lights,flat:true,dense:small?.8:.9});
+  strand(L,swags(A,B,ns,small?13:28,R),small?.4:k*.6,R,{small:small,split:g.split,lights:cfg.lights,flat:true,dense:small?.8:.75});
   var gx=function(t){return A[0]+(B[0]-A[0])*t};
   if(cfg.bow){
     if(small){
@@ -145,14 +145,14 @@ function draw(){
       hang(L,"holly",A[0]+3,cy-4,.8,-8,g.split);hang(L,"holly",B[0]-3,cy-4,.8,8,g.split);
       hang(L,cfg.bow,gx(.5),cy-9,1.050,0,g.split);
     }else{
-      var z=Math.max(.95,k*1.250);
+      var Z=Math.max(.95,k*1.250),z=Z*.68;
       hang(L,"sock",gx(.125),cy+28,z*1.050,-5,g.split);hang(L,"ballGold",gx(.375),cy+30,z,0,g.split);hang(L,"ballRed",gx(.625),cy+30,z,0,g.split);hang(L,"sock",gx(.875),cy+28,z*1.050,6,g.split);
       hang(L,"mistle",gx(.25),cy,z*1.150,0,g.split);hang(L,"mistle",gx(.75),cy,z*1.150,0,g.split);
       /* big corner bunches */
       [[A,-1],[B,1]].forEach(function(c){var x=c[0][0],y=c[0][1],s=c[1];
-        hang(L,"sock",x+s*36*k,y+2,z*1.450,s*9,g.split);hang(L,s<0?"ballRed":"ballBlue",x-s*32*k,y+14,z*1.200,0,g.split);hang(L,"mistle",x+s*62*k,y-46*k,z*1.250,s*8,g.split);
-        hang(L,"holly",x,y-12*k,z*1.600,0,g.split);});
-      hang(L,cfg.bow,gx(.5),cy-18,z*1.600,0,g.split);
+        hang(L,"sock",x+s*36*k,y+2,Z*.88*1.450,s*9,g.split);hang(L,s<0?"ballRed":"ballBlue",x-s*32*k,y+14,Z*.88*1.200,0,g.split);hang(L,"mistle",x+s*62*k,y-46*k,Z*.88*1.250,s*8,g.split);
+        hang(L,"holly",x,y-12*k,Z*.88*1.600,0,g.split);});
+      hang(L,cfg.bow,gx(.5),cy-13,z*1.600,0,g.split);
     }
   }
   var defs='<defs><g id="pwk-leaf">'+LEAF+"</g></defs>";
