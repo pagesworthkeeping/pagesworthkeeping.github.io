@@ -8,6 +8,7 @@ function season(d){
   if(q&&(q in SEASONS))return q;
   var m=d.getMonth()+1,n=d.getDate();
   if(m===12||(m===1&&n<=6))return "christmas";
+  if((m===1&&n>=25)||(m===2&&n<=14))return "valentine";
   return "plain";
 }
 /* every ornament hangs from the point 0,0 and is about 40 wide */
@@ -28,9 +29,19 @@ var ART={
  bow:'<path d="M-2 13-9 36l6-3 3 5 2-24zM2 13 9 36l-6-3-3 5-2-24z" fill="#A92722"/><path d="M0 12C-6 1-22 0-21 12S-6 23 0 12C6 23 22 24 21 12S6 1 0 12z" fill="#CC332E"/><path d="M-3 12c-5-4-11-5-14-2M3 12c5-4 11-5 14-2" stroke="#7E1717" fill="none" stroke-linecap="round"/><rect x="-4" y="7" width="8" height="10" rx="3" fill="#E6605A"/>',
  mistle:'<path d="M0 0v8" stroke="#8A6A3A" stroke-width="1.400"/><g stroke="#6B8A3E" stroke-width="1.600" fill="none"><path d="M0 14L-12 32M0 14l12 18M0 14v22"/></g><g fill="#A5BD6B" stroke="#6B8A3E" stroke-width=".8"><path d="M-6 22c-8-3-14-1-17 5 6 2 13 1 17-5zM6 22c8-3 14-1 17 5-6 2-13 1-17-5zM-12 32c-8 0-12 5-12 11 7-1 12-4 12-11zM12 32c8 0 12 5 12 11-7-1-12-4-12-11zM-11 32c-3 6-2 12 2 16 4-5 5-11-2-16zM11 32c3 6 2 12-2 16-4-5-5-11 2-16zM0 34c-5 5-5 12 0 17 5-5 5-12 0-17z"/></g><g fill="#FFFDF6" stroke="#CFC7AE" stroke-width=".8"><circle cx="-6" cy="28" r="3.600"/><circle cx="6" cy="28" r="3.600"/><circle cx="0" cy="24" r="3.600"/><circle cx="0" cy="32.500" r="3.600"/></g><path d="M0 11c-4-7-15-6-14 1s10 4 14-1c4 5 13 8 14 1S4 4 0 11z" fill="#CC332E"/><path d="M-1 12l-6 10M1 12l6 10" stroke="#A92722" stroke-width="2.400" stroke-linecap="round"/><circle cy="11.500" r="3" fill="#E6605A"/>',
  holly:'<g fill="#2F7A4C" stroke="#1D5034"><path id="hl" d="M0 8C5 4 5 8 9 5c1 4 5 3 5 7 4 0 5 4 9 5-5 1-5 5-9 4-1 3-5 1-7 3-1-4-6-3-6-7-2-1-1-6-1-9z"/><path d="M0 8C-5 4-5 8-9 5c-1 4-5 3-5 7-4 0-5 4-9 5 5 1 5 5 9 4 1 3 5 1 7 3 1-4 6-3 6-7 2-1 1-6 1-9z"/></g><g fill="#CC332E"><circle cx="-4" cy="9" r="4.200"/><circle cx="4" cy="8" r="4.200"/><circle cx="0" cy="14.500" r="4.200"/></g><g fill="#fff" opacity=".7"><circle cx="-5" cy="7.500" r="1.100"/><circle cx="3" cy="6.500" r="1.100"/><circle cx="-1" cy="13" r="1.100"/></g>'
+,
+ heartRose:'<path d="M0 0v9" stroke="#8A6A3A" stroke-width="1.4" fill="none"/><path d="M0 44C-9 36-20 28-20 18-20 6-5 4 0 14 5 4 20 6 20 18 20 28 9 36 0 44z" fill="#D9627C"/><path d="M0 44C9 36 20 28 20 18c0-5-3-8-6.500-9C17 22 8 33-6 39z" fill="#A83E5A" opacity=".5"/><ellipse cx="-10" cy="16" rx="3.600" ry="5.400" fill="#fff" opacity=".55" transform="rotate(30 -10 16)"/>',
+ heartGold:'<path d="M0 0v9" stroke="#8A6A3A" stroke-width="1.4" fill="none"/><path d="M0 44C-9 36-20 28-20 18-20 6-5 4 0 14 5 4 20 6 20 18 20 28 9 36 0 44z" fill="#E2AC3A"/><path d="M0 38C-7 31-15 25-15 18c0-7 11-8 15 1 4-9 15-8 15-1 0 7-8 13-15 20z" fill="none" stroke="#FFF3D0" stroke-width="1.700" stroke-dasharray="3 2.600"/>',
+ heartCream:'<path d="M0 0v9" stroke="#8A6A3A" stroke-width="1.4" fill="none"/><path d="M0 44C-9 36-20 28-20 18-20 6-5 4 0 14 5 4 20 6 20 18 20 28 9 36 0 44z" fill="#FFF6EA" stroke="#D9B99A"/><g fill="#D9627C"><circle cx="-9" cy="18" r="2"/><circle cx="0" cy="24" r="2"/><circle cx="9" cy="18" r="2"/><circle cx="-4.500" cy="31" r="1.700"/><circle cx="4.500" cy="31" r="1.700"/></g>',
+ letter:'<path d="M0 0v9" stroke="#8A6A3A" stroke-width="1.4" fill="none"/><g transform="rotate(-6 0 26)"><rect x="-20" y="11" width="40" height="28" rx="2.500" fill="#FFF8EC" stroke="#CDB08A" stroke-width="1.200"/><path d="M-19 38L-4 25M19 38L4 25" stroke="#CDB08A" stroke-width="1.200"/><path d="M-20 12.500L0 29l20-16.500" fill="#F6E4CA" stroke="#CDB08A" stroke-width="1.200" stroke-linejoin="round"/><path d="M0 33.500c-3.500-3-7-5.500-7-9 0-4 5-4.500 7-1 2-3.500 7-3 7 1 0 3.500-3.500 6-7 9z" fill="#D9627C"/></g>',
+ rose:'<path d="M0 0v6" stroke="#8A6A3A" stroke-width="1.400"/><path d="M-16 27c-6 1-9 6-8 11 6 1 11-2 12-7zM16 27c6 1 9 6 8 11-6 1-11-2-12-7z" fill="#6B9A55"/><path d="M0 5c5-3 11 0 12 5 6 1 8 8 4 12 2 6-3 11-8 10-3 4-13 4-16 0-5 1-10-4-8-10-4-4-2-11 4-12 1-5 7-8 12-5z" fill="#F19CAF"/><path d="M0 10c4-2 9 1 9 5 4 3 3 9-1 11-3 4-13 4-16 0-4-2-5-8-1-11 0-4 5-7 9-5z" fill="#E07F97"/><path d="M-5 20c0-5 9-6 10-1s-6 7-8 4c-1-3 3-5 4-3M-9 17c0 9 8 12 14 9" fill="none" stroke="#A83E5A" stroke-width="1.500" stroke-linecap="round"/>',
+ key:'<path d="M0 0v7" stroke="#8A6A3A" stroke-width="1.400"/><g fill="none" stroke="#C08A25" stroke-width="3.600" stroke-linejoin="round" stroke-linecap="round"><path d="M0 24C-5 20-11 16-11 11.500-11 5-3 4.500 0 10 3 4.500 11 5 11 11.500 11 16 5 20 0 24zM0 24v23M1 45h7M1 38h5"/></g><path d="M-8 11c0-3 4-4 6-1" stroke="#FFE9AE" stroke-width="1.300" fill="none" stroke-linecap="round"/>',
+ bowPink:'<path d="M-2 13-9 36l6-3 3 5 2-24zM2 13 9 36l-6-3-3 5-2-24z" fill="#C2587A"/><path d="M0 12C-6 1-22 0-21 12S-6 23 0 12C6 23 22 24 21 12S6 1 0 12z" fill="#E58AA2"/><path d="M-3 12c-5-4-11-5-14-2M3 12c5-4 11-5 14-2" stroke="#A83E5A" fill="none" stroke-linecap="round"/><rect x="-4" y="7" width="8" height="10" rx="3" fill="#F6B9C7"/>'
 };
 var SEASONS={
  plain:{art:[],lights:false},
+ valentine:{bow:"bowPink",twig:["heartRose","heartGold","rose","letter","heartCream","key"],big:["letter","rose"],art:["heartRose","letter","heartGold","rose","heartCream","key"],lights:["#FFD9A0","#F6A5B8","#FFF1DC","#E58AA2"],
+  put:{ballRed:"heartRose",ballGold:"heartGold",ballBlue:"heartCream",holly:"rose",sock:"letter",mistle:"rose"}},
  christmas:{hat:"hat",bow:"bow",twig:["ballRed","star","bell","holly","ballGold","bow","ballBlue","cane","sock"],big:["sock","mistle"],art:["ballRed","hat","ballGold","angel","mistle","holly","cane","ballBlue","star","bell","ginger","ballGreen","bow","sock","flake"],lights:["#FFC93C","#F0563F","#5FB36A","#58A6E0","#F58CB4"]}
 };
 var LEAF='<path d="M0 0C-3-3-9-1-13-4c1-4-2-6-3-9 4 0 5-3 8-3-1-5 4-9 8-15 4 6 9 10 8 15 3 0 4 3 8 3-1 3-4 5-3 9C9-1 3-3 0 0z"/><path d="M0-1v-23M0-7l-9-5M0-7l9-5M0-14l-4-4M0-14l4-4" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.100" stroke-linecap="round"/>';
@@ -79,8 +90,9 @@ function strand(L,pts,k,R,o){
   }
   return s;
 }
+var PUT={}; /* what each season hangs in the fixed places (garland and corners), written there with the Christmas names */
 function hang(L,name,x,y,z,a,split){
-  if(!name)return;
+  if(!name)return;name=PUT[name]||name;
   (y<split?L.front:L.back).orn+='<g transform="translate('+f(x)+" "+f(y)+") rotate("+f(a||0)+") scale("+f(z*100)/100+')">'+ART[name].replace(' id="hl"',"")+"</g>";
 }
 /* the ivy that climbs down one side */
@@ -117,7 +129,7 @@ function draw(){
   var hero=document.querySelector(".hero"),wrap=document.querySelector(".wrap"),logo=document.querySelector(".brand img"),name=document.querySelector(".brand span");if(!hero||!wrap||!logo)return;
   var W=document.documentElement.clientWidth,H=wrap.offsetHeight,key=W+"x"+H;
   if(key===last)return;last=key;
-  var h=hero.getBoundingClientRect(),sy=window.scrollY,small=W<900,top=h.top+sy,cfg=SEASONS[season(new Date())];
+  var h=hero.getBoundingClientRect(),sy=window.scrollY,small=W<900,top=h.top+sy,cfg=SEASONS[season(new Date())];PUT=cfg.put||{};
   var left=small?Math.max(document.querySelector("main .card").getBoundingClientRect().left,h.left):h.left;
   var g={w:W,left:left,right:W-left,margin:left,small:small,bottom:H-6,split:top+h.height-4,k:small?.36:Math.min(1.300,Math.max(.62,left/165))},k=g.k,R=rng(1225);
   var mk=function(){return{stem:"",leaves:"",bulbs:"",orn:""}},L={front:mk(),back:mk()};
