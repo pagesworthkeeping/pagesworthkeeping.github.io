@@ -127,6 +127,14 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
 .mystery{--c-bg:#2E1A3F;--c-ink:#F4F1F7;--c-accent:#E5A85C;--c-soft:#CFC6DA;--c-media:#24143A}
 .lang{display:inline-block;margin-left:4px;font-size:10px;font-weight:600;color:#fff;background:#B9602E;padding:1px 7px;border-radius:999px;vertical-align:middle;letter-spacing:.04em}
 
+/* Books and Steady Days: the picture fills the card, few words below */
+.media.portrait,.media.tall{aspect-ratio:618/800}
+.media.portrait img{height:100%;width:100%;object-fit:cover;border-radius:0;box-shadow:none}
+.claras .media{flex:1 0 auto}
+.claras .media img{width:92%}
+.claras .body{flex:0 0 auto}
+.prism .body,.tidy .body,.steady .body{padding-top:11px;gap:3px}
+
 .soon{background:var(--paper);border:2px dashed var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px;color:var(--ink-soft)}
 .soon b{color:var(--accent);font-size:12.5px;font-weight:600}
 .soon h3{font:600 18px/1.2 "Fraunces",Georgia,serif;color:var(--ink);margin:0}
@@ -226,36 +234,32 @@ footer{padding:40px 34px 46px;color:var(--ink-soft);font-size:14px;display:flex;
     <a class="card tidy" href="https://www.amazon.com/dp/B0HV43FDFY" target="_blank" rel="noopener">
       <div class="media portrait"><img src="cat-nonograms.jpg" alt="Cover of the book Cat Nonograms: 100 Picture Logic Puzzles" loading="lazy"></div>
       <div class="body">
-        <span class="kind">Tidy Grid Puzzles</span>
+        <span class="kind">Picture logic puzzles</span>
         <h3>Cat Nonograms</h3>
-        <p>100 picture logic puzzles, from easy to hard, with solutions.</p>
         <span class="go">See the book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
     <a class="card prism" href="https://www.amazon.com/dp/B0HXCRBZV6" target="_blank" rel="noopener">
       <div class="media portrait"><img src="prism-mandalas.jpg" alt="Cover of the book Color by Number Mandalas" loading="lazy"></div>
       <div class="body">
-        <span class="kind">Prism Art Pages</span>
-        <h3>Color by Number Mandalas</h3>
-        <p>50 single-sided designs for adults, with a color key on each.</p>
+        <span class="kind">Color by number</span>
+        <h3>Mandalas</h3>
         <span class="go">See the book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
     <a class="card prism" href="https://www.amazon.com/dp/B0HXMQHZD7" target="_blank" rel="noopener">
       <div class="media portrait"><img src="prism-psychedelic.jpg" alt="Cover of the book Color by Number Psychedelic Patterns" loading="lazy"></div>
       <div class="body">
-        <span class="kind">Prism Art Pages</span>
-        <h3>Color by Number Psychedelic Patterns</h3>
-        <p>50 single-sided designs for adults, with a color key on each.</p>
+        <span class="kind">Color by number</span>
+        <h3>Psychedelic Patterns</h3>
         <span class="go">See the book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
     <a class="card prism" href="https://www.amazon.com/dp/B0HXZHCJY8" target="_blank" rel="noopener">
       <div class="media portrait"><img src="prism-mosaics.jpg" alt="Cover of the book Color by Number Mosaics" loading="lazy"></div>
       <div class="body">
-        <span class="kind">Prism Art Pages</span>
-        <h3>Color by Number Mosaics</h3>
-        <p>50 single-sided designs for adults, with a color key on each.</p>
+        <span class="kind">Color by number</span>
+        <h3>Mosaics</h3>
         <span class="go">See the book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -264,11 +268,10 @@ footer{padding:40px 34px 46px;color:var(--ink-soft);font-size:14px;display:flex;
   <section class="sec" aria-labelledby="s-planners">
     <div class="sec-head"><h2 id="s-planners">Printable planners <small lang="es">(plantillas)</small></h2></div>
     <a class="card steady" href="https://www.etsy.com/shop/SteadyDaysPlanStudio" target="_blank" rel="noopener">
-      <div class="media"><img src="steady-days.jpg" alt="Printable planner pages on a wooden desk next to a tablet and a pencil" loading="lazy"></div>
+      <div class="media tall"><img src="steady-pages.jpg" alt="Printable planner pages: a weekly routine with checkboxes for each day, on top of a monthly budget page" loading="lazy"></div>
       <div class="body">
         <span class="kind">On Etsy</span>
         <h3>Steady Days</h3>
-        <p>Undated pages for your days, meals, home routines and budget.</p>
         <span class="go">Visit the shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
