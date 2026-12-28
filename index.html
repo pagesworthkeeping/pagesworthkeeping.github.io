@@ -141,11 +141,12 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
 @media (min-width:901px){
   .sec + .sec:not(.wide)::before{content:"";position:absolute;left:-37px;top:0;bottom:0;width:2px;border-radius:2px;background:rgba(58,42,31,.26)}
 }
-/* Computer: three books and two planners in one row, all the cards the same width */
+/* Computer: books three per row (the fourth goes below), the two planners level with the first row */
 @media (min-width:901px){
-  .shelves{grid-template-columns:3fr 2fr;gap:34px 60px}
+  .shelves{grid-template-columns:3fr 2fr;grid-template-rows:auto auto auto auto;gap:0 60px}
+  .sec:not(.wide){grid-row:1/4;grid-template-rows:subgrid;row-gap:20px}
+  .sec.wide{grid-row:4;margin-top:34px}
   .sec[aria-labelledby="s-books"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .sec[aria-labelledby="s-books"] .soon{display:none}
   .sec + .sec:not(.wide)::before{left:-31px}
   .sec-head h2{font-size:clamp(26px,2.9vw,35px)}
 }
@@ -249,11 +250,15 @@ footer{padding:40px 34px 46px;color:var(--ink-soft);font-size:14px;display:flex;
         <span class="go">See the book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
-    <div class="soon">
-      <b>Coming soon</b>
-      <h3>More on the way</h3>
-      <p>More coloring and puzzle books are in the works.</p>
-    </div>
+    <a class="card prism" href="https://www.amazon.com/dp/B0HXZHCJY8" target="_blank" rel="noopener">
+      <div class="media portrait"><img src="prism-mosaics.jpg" alt="Cover of the book Color by Number Mosaics" loading="lazy"></div>
+      <div class="body">
+        <span class="kind">Prism Art Pages</span>
+        <h3>Color by Number Mosaics</h3>
+        <p>50 single-sided designs for adults, with a color key on each.</p>
+        <span class="go">See the book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
   </section>
 
   <section class="sec" aria-labelledby="s-planners">
