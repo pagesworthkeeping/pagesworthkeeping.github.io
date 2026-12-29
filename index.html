@@ -19,6 +19,7 @@
 @font-face{font-family:"Inter";src:url("inter-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Inter";src:url("inter-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
 
+@font-face{font-family:"NoraScript";src:url("nora-script.woff2") format("woff2");font-display:swap}
 :root{
   --paper:#F7EEDF;
   --paper-2:#EFE1CA;
@@ -53,8 +54,8 @@ body{position:relative}
 @keyframes pwk-glow{0%,100%{opacity:1}50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.pwk-b{animation:none}}
 @media print{.vines{display:none}}
-@media (max-width:375px){.wrap .sec-head h2{font-size:6.8vw}.wrap .sec-head #s-games{font-size:7.3vw}.wrap .sec-head #s-books{font-size:9.6vw}}
-@media (max-width:345px){.wrap .sec-head h2{font-size:20px}.wrap .sec-head #s-books{font-size:28px}}
+@media (max-width:375px){.wrap .sec-head h2{font-size:6.8vw}.wrap .sec-head #s-games{font-size:7.3vw}}
+@media (max-width:345px){.wrap .sec-head h2{font-size:20px}}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
 /* Header */
@@ -123,6 +124,11 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
 .tidy{--c-bg:#22304A;--c-ink:#F4EEDC;--c-accent:#F2B33D;--c-soft:#CDD3DE;--c-media:#F3E7D0}
 .prism{--c-bg:#FFFDF8;--c-ink:#262220;--c-accent:#7D3CAA;--c-soft:#5C544E;--c-media:#F9CB45}
 .prism .media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#DC2828 0 8.33%,#F58C1E 0 16.66%,#FAD728 0 25%,#96D75A 0 33.33%,#146E3C 0 41.66%,#78C3F0 0 50%,#192D78 0 58.33%,#7D3CAA 0 66.66%,#F596BE 0 75%,#784B28 0 83.33%,#8C8C91 0 91.66%,#26262A 0)}
+.nora{--c-bg:#FFFDFB;--c-ink:#262220;--c-accent:#B32A5B;--c-soft:#5C544E;--c-media:#0B0A0F}
+.nora .media{flex-direction:column;gap:9%;color:#F9A9C4}
+.nora .media img{width:62%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:8px}
+.nv{font:400 min(30px,7.2vw)/1 "NoraScript",cursive}
+.nora small{font:400 14px/1 "Inter",sans-serif;color:#F4EEDC}
 .claras{--c-bg:#FFFBF3;--c-ink:#1E3F6E;--c-accent:#2F6DB5;--c-soft:#4F5D70;--c-media:#5E9BD3}
 .mystery{--c-bg:#2E1A3F;--c-ink:#F4F1F7;--c-accent:#E5A85C;--c-soft:#CFC6DA;--c-media:#24143A}
 .lang{display:inline-block;margin-left:4px;font-size:10px;font-weight:600;color:#fff;background:#B9602E;padding:1px 7px;border-radius:999px;vertical-align:middle;letter-spacing:.04em}
@@ -166,7 +172,7 @@ h1{font:600 clamp(32px,4.2vw,48px)/1.04 "Fraunces",Georgia,serif;letter-spacing:
   .shelves{gap:50px;margin-top:52px}
   .sec-head h2{font-size:clamp(20px,7.3vw,38px);padding-bottom:29px}
   #s-games{font-size:clamp(20px,7.7vw,38px)}
-  #s-books{font-size:clamp(32px,9.6vw,38px)}
+  .sec-head span{display:none}
   .twig{height:29px}
   .sec-head{align-items:baseline}
   .sec-head h2 small{font-size:max(10px,.36em)}
@@ -230,13 +236,13 @@ footer{padding:40px 34px 46px;color:var(--ink-soft);font-size:14px;display:flex;
 <main class="shelves">
 
   <section class="sec" aria-labelledby="s-books">
-    <div class="sec-head"><h2 id="s-books">Books</h2><span>Paperbacks on Amazon</span></div>
-    <a class="card tidy" href="https://www.amazon.com/dp/B0HV43FDFY" target="_blank" rel="noopener">
-      <div class="media portrait"><img src="cat-nonograms.jpg" alt="Cover of the book Cat Nonograms: 100 Picture Logic Puzzles" loading="lazy"></div>
+    <div class="sec-head"><h2 id="s-books">Books by Nora Valmar</h2><span>Paperbacks on Amazon</span></div>
+    <a class="card prism" href="https://noravalmar.com/" target="_blank" rel="noopener">
+      <div class="media portrait"><img src="nora-japan.jpg" alt="Cover of the book Color by Number Japan" loading="lazy"></div>
       <div class="body">
-        <span class="kind">Picture logic puzzles</span>
-        <h3>Cat Nonograms</h3>
-        <span class="go">See the book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="kind">Coming soon</span>
+        <h3>Japan</h3>
+        <span class="go">Take a look <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
     <a class="card prism" href="https://www.amazon.com/dp/B0HXCRBZV6" target="_blank" rel="noopener">
@@ -260,6 +266,22 @@ footer{padding:40px 34px 46px;color:var(--ink-soft);font-size:14px;display:flex;
       <div class="body">
         <span class="kind">Color by number</span>
         <h3>Mosaics</h3>
+        <span class="go">See the book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="card nora" href="https://noravalmar.com/" target="_blank" rel="noopener">
+      <div class="media tall"><span class="nv">Nora Valmar</span><img src="nora-qr.svg" alt="QR code that opens noravalmar.com" width="200" height="200" loading="lazy"><small>Scan me</small></div>
+      <div class="body">
+        <span class="kind">noravalmar.com</span>
+        <h3>Nora&rsquo;s website</h3>
+        <span class="go">Visit the site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="card tidy" href="https://www.amazon.com/dp/B0HV43FDFY" target="_blank" rel="noopener">
+      <div class="media portrait"><img src="cat-nonograms.jpg" alt="Cover of the book Cat Nonograms: 100 Picture Logic Puzzles" loading="lazy"></div>
+      <div class="body">
+        <span class="kind">Logic puzzles, by Tidy Grid Puzzles</span>
+        <h3>Cat Nonograms</h3>
         <span class="go">See the book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
